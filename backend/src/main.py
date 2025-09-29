@@ -42,6 +42,22 @@ def check_if_token_is_revoked(jwt_header, jwt_payload):
     jti = jwt_payload['jti']
     return jti in blacklisted_tokens
 
+# Configure JWT to handle integer user IDs properly
+@jwt.user_identity_loader
+def user_identity_lookup(user):
+    return str(user)  # Convert to string for JWT
+
+@jwt.user_lookup_loader
+def user_lookup_callback(_jwt_header, jwt_data):
+    identity = jwt_data["sub"]
+    # Convert back to integer for database lookup
+    try:
+        user_id = int(identity)
+        from src.models.user import User
+        return User.query.filter_by(id=user_id).one_or_none()
+    except (ValueError, TypeError):
+        return None
+
 app.register_blueprint(user_bp, url_prefix='/api')
 app.register_blueprint(marketplace_bp, url_prefix='/api/marketplace')
 app.register_blueprint(auth_bp, url_prefix='/api/auth')
