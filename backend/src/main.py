@@ -15,6 +15,7 @@ from src.routes.payments import payments_bp
 # from src.routes.marketplace_test import marketplace_test_bp  # Disabled for production
 from src.routes.admin import admin_bp
 from src.routes.admin_refunds import admin_refunds_bp
+from src.routes.create_admin import create_admin_bp
 # from src.routes.backup import backup_bp
 # Import inventory models to ensure they're registered with SQLAlchemy
 from src.models.inventory import Customer, Product, Order, OrderItem, MarketplaceSync
@@ -48,6 +49,7 @@ app.register_blueprint(payments_bp, url_prefix='/api/payments')
 # app.register_blueprint(marketplace_test_bp, url_prefix='/api/marketplace/test')  # Disabled for production
 app.register_blueprint(admin_bp, url_prefix='/api/admin')
 app.register_blueprint(admin_refunds_bp, url_prefix='/api/admin')
+app.register_blueprint(create_admin_bp, url_prefix='/api')
 # app.register_blueprint(backup_bp, url_prefix='/api/backup')
 
 # uncomment if you need to use database
