@@ -34,7 +34,12 @@ CORS(app, origins=['*'])
 
 # Initialize JWT
 jwt = JWTManager(app)
-jwt.token_in_blocklist_loader(check_if_token_revoked)
+# Configure JWT token validation
+@jwt.token_in_blocklist_loader
+def check_if_token_is_revoked(jwt_header, jwt_payload):
+    from src.routes.auth import blacklisted_tokens
+    jti = jwt_payload['jti']
+    return jti in blacklisted_tokens
 
 app.register_blueprint(user_bp, url_prefix='/api')
 app.register_blueprint(marketplace_bp, url_prefix='/api/marketplace')
