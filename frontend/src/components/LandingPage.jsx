@@ -421,30 +421,30 @@ const LandingPage = ({ onGetStarted }) => {
             <div>
               <h3 className="font-semibold mb-4">Product</h3>
               <ul className="space-y-2 text-gray-400">
-                <li>Features</li>
-                <li>Pricing</li>
-                <li>Integrations</li>
-                <li>API</li>
+                <li><a href="#features" className="hover:text-white transition-colors cursor-pointer">Features</a></li>
+                <li><a href="#pricing" className="hover:text-white transition-colors cursor-pointer">Pricing</a></li>
+                <li><span className="hover:text-white transition-colors cursor-pointer">Integrations</span></li>
+                <li><span className="hover:text-white transition-colors cursor-pointer">API</span></li>
               </ul>
             </div>
             
             <div>
               <h3 className="font-semibold mb-4">Company</h3>
               <ul className="space-y-2 text-gray-400">
-                <li>About</li>
-                <li>Blog</li>
-                <li>Careers</li>
-                <li>Contact</li>
+                <li><a href="#about" className="hover:text-white transition-colors cursor-pointer">About</a></li>
+                <li><a href="#blog" className="hover:text-white transition-colors cursor-pointer">Blog</a></li>
+                <li><span className="hover:text-white transition-colors cursor-pointer">Careers</span></li>
+                <li><span className="hover:text-white transition-colors cursor-pointer">Contact</span></li>
               </ul>
             </div>
             
             <div>
               <h3 className="font-semibold mb-4">Support</h3>
               <ul className="space-y-2 text-gray-400">
-                <li>Help Center</li>
-                <li>Documentation</li>
-                <li>Status</li>
-                <li>Security</li>
+                <li><a href="#help" className="hover:text-white transition-colors cursor-pointer">Help Center</a></li>
+                <li><a href="#documentation" className="hover:text-white transition-colors cursor-pointer">Documentation</a></li>
+                <li><span className="hover:text-white transition-colors cursor-pointer">Status</span></li>
+                <li><span className="hover:text-white transition-colors cursor-pointer">Security</span></li>
               </ul>
             </div>
           </div>

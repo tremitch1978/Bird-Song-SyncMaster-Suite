@@ -13,6 +13,14 @@ import LandingPage from './components/LandingPage';
 import SecureLogin from './components/SecureLogin';
 import FAQ from './components/FAQ';
 import GuestPreview from './components/GuestPreview';
+import { 
+  FeaturesPage, 
+  PricingPage, 
+  AboutPage, 
+  HelpCenterPage, 
+  DocumentationPage, 
+  BlogPage 
+} from './components/FooterPages';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
@@ -87,6 +95,12 @@ const MainApp = () => {
       const hash = window.location.hash.substring(1);
       if (hash === 'faq') setCurrentPage('faq');
       else if (hash === 'preview') setCurrentPage('preview');
+      else if (hash === 'features') setCurrentPage('features');
+      else if (hash === 'pricing') setCurrentPage('pricing');
+      else if (hash === 'about') setCurrentPage('about');
+      else if (hash === 'help') setCurrentPage('help');
+      else if (hash === 'documentation') setCurrentPage('documentation');
+      else if (hash === 'blog') setCurrentPage('blog');
       else setCurrentPage('home');
     };
 
@@ -106,6 +120,26 @@ const MainApp = () => {
       onBackToHome={() => { setCurrentPage('home'); window.location.hash = ''; }}
       onGetStarted={() => setShowLogin(true)}
     />;
+  }
+
+  // Show footer pages
+  if (currentPage === 'features') {
+    return <FeaturesPage onBackToHome={() => { setCurrentPage('home'); window.location.hash = ''; }} />;
+  }
+  if (currentPage === 'pricing') {
+    return <PricingPage onBackToHome={() => { setCurrentPage('home'); window.location.hash = ''; }} />;
+  }
+  if (currentPage === 'about') {
+    return <AboutPage onBackToHome={() => { setCurrentPage('home'); window.location.hash = ''; }} />;
+  }
+  if (currentPage === 'help') {
+    return <HelpCenterPage onBackToHome={() => { setCurrentPage('home'); window.location.hash = ''; }} />;
+  }
+  if (currentPage === 'documentation') {
+    return <DocumentationPage onBackToHome={() => { setCurrentPage('home'); window.location.hash = ''; }} />;
+  }
+  if (currentPage === 'blog') {
+    return <BlogPage onBackToHome={() => { setCurrentPage('home'); window.location.hash = ''; }} />;
   }
 
   // Show landing page if not authenticated
