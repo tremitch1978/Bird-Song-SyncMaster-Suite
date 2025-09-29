@@ -69,7 +69,33 @@ def serve(path):
             return "index.html not found", 404
 
 
+def create_admin_user():
+    """Create admin user if it doesn't exist"""
+    from models.user import User
+    from werkzeug.security import generate_password_hash
+    
+    admin_email = 'admin@birdsong.com'
+    admin_password = 'SecurePass123'
+    
+    # Check if admin user already exists
+    existing_admin = User.query.filter_by(email=admin_email).first()
+    if not existing_admin:
+        # Create admin user
+        admin_user = User(
+            email=admin_email,
+            password_hash=generate_password_hash(admin_password),
+            name='Admin User',
+            role='admin',
+            is_active=True
+        )
+        db.session.add(admin_user)
+        db.session.commit()
+        print(f"Admin user created: {admin_email}")
+    else:
+        print(f"Admin user already exists: {admin_email}")
+
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
+        create_admin_user()
     app.run(host='0.0.0.0', port=5000, debug=True)
