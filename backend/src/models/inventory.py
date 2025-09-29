@@ -41,9 +41,9 @@ class Product(db.Model):
     category = db.Column(db.String(100))
     
     # Marketplace integration fields
-    amazon_asin = db.Column(db.String(20))
-    ebay_item_id = db.Column(db.String(50))
-    shopify_product_id = db.Column(db.String(50))
+    marketplace_a_id = db.Column(db.String(20))
+    marketplace_b_id = db.Column(db.String(50))
+    marketplace_c_id = db.Column(db.String(50))
     
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
@@ -62,9 +62,9 @@ class Product(db.Model):
             'quantity': self.quantity,
             'min_stock_level': self.min_stock_level,
             'category': self.category,
-            'amazon_asin': self.amazon_asin,
-            'ebay_item_id': self.ebay_item_id,
-            'shopify_product_id': self.shopify_product_id,
+            'marketplace_a_id': self.marketplace_a_id,
+            'marketplace_b_id': self.marketplace_b_id,
+            'marketplace_c_id': self.marketplace_c_id,
             'created_at': self.created_at.isoformat() if self.created_at else None,
             'updated_at': self.updated_at.isoformat() if self.updated_at else None
         }
@@ -79,7 +79,7 @@ class Order(db.Model):
     total_amount = db.Column(db.Numeric(10, 2), nullable=False)
     
     # Marketplace source
-    marketplace = db.Column(db.String(20))  # amazon, ebay, shopify, direct
+    marketplace = db.Column(db.String(20))  # marketplace_a, marketplace_b, marketplace_c, direct
     marketplace_order_id = db.Column(db.String(100))
     
     shipping_address = db.Column(db.Text)
@@ -132,7 +132,7 @@ class MarketplaceSync(db.Model):
     __tablename__ = 'marketplace_sync'
     
     id = db.Column(db.Integer, primary_key=True)
-    marketplace = db.Column(db.String(20), nullable=False)  # amazon, ebay, shopify
+    marketplace = db.Column(db.String(20), nullable=False)  # marketplace_a, marketplace_b, marketplace_c
     sync_type = db.Column(db.String(20), nullable=False)  # inventory, orders, products
     status = db.Column(db.String(20), default='pending')  # pending, running, completed, failed
     last_sync = db.Column(db.DateTime)

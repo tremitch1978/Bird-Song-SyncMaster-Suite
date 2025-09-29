@@ -22,7 +22,7 @@ def get_sync_status():
 def trigger_sync(marketplace):
     """Trigger synchronization for a specific marketplace"""
     try:
-        if marketplace not in ['amazon', 'ebay', 'shopify']:
+        if marketplace not in ['marketplace_a', 'marketplace_b', 'marketplace_c']:
             return jsonify({'success': False, 'error': 'Invalid marketplace'}), 400
         
         sync_type = request.json.get('sync_type', 'all')
@@ -78,9 +78,9 @@ def create_product():
             quantity=data.get('quantity', 0),
             min_stock_level=data.get('min_stock_level', 10),
             category=data.get('category'),
-            amazon_asin=data.get('amazon_asin'),
-            ebay_item_id=data.get('ebay_item_id'),
-            shopify_product_id=data.get('shopify_product_id')
+            marketplace_a_id=data.get('marketplace_a_id'),
+            marketplace_b_id=data.get('marketplace_b_id'),
+            marketplace_c_id=data.get('marketplace_c_id')
         )
         
         db.session.add(product)
